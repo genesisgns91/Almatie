@@ -306,6 +306,19 @@ p {
   box-shadow: var(--focus-ring);
 }
 
+/* Ações do topo: ajuda (discreta) + acesso admin */
+.header-acoes{display:inline-flex;align-items:center;gap:2px;flex:none}
+.btn-ajuda{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;background:transparent;color:var(--text-muted);font-size:.8rem;font-weight:600;line-height:1;font-family:inherit;opacity:.75;cursor:pointer;transition:var(--transition)}
+.btn-ajuda:hover,.btn-ajuda:focus-visible{opacity:1;color:var(--primary);background:var(--bg-alt);outline:none}
+.btn-ajuda:focus-visible{box-shadow:var(--focus-ring)}
+@media (max-width:640px){.btn-ajuda{width:30px;height:30px}}
+
+/* Rodapé discreto */
+.rodape-site{max-width:min(1800px,94vw);margin:28px auto 0;padding:14px 16px 22px;text-align:center;font-size:.7rem;line-height:1.5;color:var(--text-muted);opacity:.75}
+.rodape-site p{margin:0}
+.rodape-site a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.rodape-site a:hover{color:var(--primary)}
+
 /* MODAL OVERLAY E LOGIN */
 .modal-overlay {
   position: fixed;

@@ -994,6 +994,7 @@ async function carregarConfiguracoesLoja() {
 document.addEventListener("DOMContentLoaded", () => {
   ativarProtecaoImagens();
   document.getElementById('btnLogin').addEventListener('click', abrirModalLogin);
+  document.getElementById('btnAjuda').addEventListener('click', () => { if (window.abrirAjuda) window.abrirAjuda(); });
 
   document.getElementById('btnFecharModal').addEventListener('click', fecharModalLogin);
   document.getElementById('modalOverlay').addEventListener('click', fecharModalLogin);

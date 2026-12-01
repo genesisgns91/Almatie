@@ -109,6 +109,11 @@ css.textContent = `
 .pix-box input[type=text],.pix-box input[type=email]{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;box-sizing:border-box}
 .pix-qr img{width:210px;height:210px;border:1px solid #eee;border-radius:10px;margin:8px auto}
 .pix-valor{font-size:1.4rem;font-weight:800;color:var(--primary,#BE3A78);margin:6px 0}
+.pix-favorecido{font-size:.82rem;color:#5a5368;margin:0 0 8px}
+.pix-ajuda-lista{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pix-ajuda-mail{display:block;padding:12px;border:1.5px solid #ddd6e8;border-radius:12px;color:#1B1230;text-decoration:none;font-weight:600;font-size:.95rem;word-break:break-all}
+.pix-ajuda-mail small{display:block;font-weight:500;color:#6b6478;font-size:.76rem;margin-bottom:2px}
+.pix-ajuda-mail:hover{border-color:var(--primary,#BE3A78)}
 .pix-copia{width:100%;font-size:11px;padding:8px;border:1px solid #ddd;border-radius:6px;background:#fafafa;text-align:center;box-sizing:border-box}
 .pix-aguardando{font-size:.85rem;color:#666;margin-top:12px}
 .pix-ok-icone{font-size:48px;animation:pixPulso .6s}
@@ -745,7 +750,7 @@ function telaRecuperar(container, ctx) {
   container.querySelector("#recEmail").value = lerStorage("almatie_email");
   const erro = container.querySelector("#recErro");
   const btn = container.querySelector("#recBuscar");
-  container.querySelector("#recVoltar").addEventListener("click", () => telaFormulario(container, ctx));
+  container.querySelector("#recVoltar").addEventListener("click", () => (ctx ? telaFormulario(container, ctx) : telaAjuda(container)));
 
   btn.addEventListener("click", async () => {
     const email = container.querySelector("#recEmail").value.trim();
@@ -774,12 +779,29 @@ function telaRecuperar(container, ctx) {
   });
 }
 
+// ---------- ajuda (botão "?" do topo): contato + recuperar link pelo código do pedido ----------
+const EMAIL_CONTATO = "almatie.art@gmail.com";
+function telaAjuda(container) {
+  container.innerHTML = `
+    <div class="pix-tela">
+      <h3>Precisa de ajuda?</h3>
+      <div class="pix-produto">Fale com a loja ou recupere o link da arte que você já pagou.</div>
+      <div class="pix-ajuda-lista">
+        <a class="pix-ajuda-mail" href="mailto:${EMAIL_CONTATO}"><small>E-mail para contato</small>${EMAIL_CONTATO}</a>
+        <button class="pix-btn" id="ajudaRecuperar" type="button">Achar meu link pelo código do pedido</button>
+      </div>
+    </div>`;
+  container.querySelector("#ajudaRecuperar").addEventListener("click", () => telaRecuperar(container, null));
+}
+window.abrirAjuda = function () { telaAjuda(criarModal()); };
+
 function telaQrCode(container, dados, titulo) {
   const valor = Number(dados.valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   container.innerHTML = `
     <h3>Escaneie para pagar</h3>
     <div class="pix-produto"></div>
     <div class="pix-valor">${valor}</div>
+    <div class="pix-favorecido">O Pix será feito em nome de <b>Gênesis Allan Gonçalves</b>.</div>
     <div class="pix-qr"><img alt="QR Code Pix" src="data:image/png;base64,${dados.qr_code_base64}"></div>
     <input class="pix-copia" id="pixCopiaCola" readonly>
     <button class="pix-btn" id="pixCopiar">Copiar código Pix</button>
