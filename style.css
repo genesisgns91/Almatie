@@ -178,6 +178,7 @@ p {
   animation: pageLoaderPulsar 1.8s ease-in-out infinite;
 }
 
+.page-loader-logo-branco { display: none; }
 .page-loader-tinta { display: none; }
 
 .page-loader-texto {
@@ -219,25 +220,21 @@ p {
    0,0s gotas de tinta (rosa, roxo, ciano) se espalham · 0,35s a logo entra em foco · 1,05s um brilho
    passa pela logo · a tela se abre em círculo revelando a loja (se os dados ainda não chegaram, aparece o anel). */
 .abertura .page-loader {
-  background-image: none;
-  background-color: var(--bg);
+  /* mesmo gradiente da faixa da loja; o centro (#9E3B8C) é a cor da tela de abertura do Android (manifest.json) */
+  background-image: linear-gradient(135deg, #BE3A78 0%, #9E3B8C 52%, #7E3C9F 100%);
+  background-size: auto;
+  background-color: #9E3B8C;
 }
-.abertura .page-loader-texto { opacity: 0; animation: aberturaAparecer 0.4s ease 2.2s forwards; }
-.abertura .page-loader-anel { width: min(78vw, 300px); height: min(78vw, 300px); opacity: 0; animation: pageLoaderGirar 1s linear infinite, aberturaAparecer 0.4s ease 1.9s forwards; }
+.abertura .page-loader-logo:not(.page-loader-logo-branco) { display: none; }
+.abertura .page-loader-logo-branco { display: block; }
+.abertura .page-loader-texto { color: rgba(255, 255, 255, 0.85); opacity: 0; animation: aberturaAparecer 0.4s ease 2.2s forwards; }
+.abertura .page-loader-anel { width: min(78vw, 300px); height: min(78vw, 300px); border-color: rgba(255, 255, 255, 0.18); border-top-color: #FFFFFF; border-right-color: rgba(255, 255, 255, 0.55); opacity: 0; animation: pageLoaderGirar 1s linear infinite, aberturaAparecer 0.4s ease 1.9s forwards; }
 .abertura .page-loader-logo-wrap {
   width: min(52vw, 210px);
   opacity: 0;
   animation: aberturaLogo 0.9s cubic-bezier(.2, .9, .25, 1.15) 0.35s forwards;
 }
-.abertura .page-loader-logo { animation: none; filter: drop-shadow(0 8px 18px rgba(126, 60, 159, 0.22)); }
-/* clarão suave atrás da logo: mantém o lilás legível sobre a tinta */
-.abertura .page-loader-logo-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -18%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(251, 248, 244, 0.95), rgba(251, 248, 244, 0.6) 55%, rgba(251, 248, 244, 0));
-}
+.abertura .page-loader-logo { animation: none; filter: drop-shadow(0 8px 20px rgba(40, 10, 50, 0.28)); }
 /* brilho que atravessa só o desenho da logo */
 .abertura .page-loader-logo-wrap::after {
   content: '';
@@ -269,9 +266,9 @@ p {
   transform: translate(0, 0) scale(0.2);
   animation: aberturaTinta 1.6s cubic-bezier(.2, .8, .2, 1) forwards;
 }
-.abertura .page-loader-tinta i:nth-child(1) { background: rgba(190, 58, 120, 0.42); --tx: -20%; --ty: -12%; }
-.abertura .page-loader-tinta i:nth-child(2) { background: rgba(126, 60, 159, 0.40); --tx: 20%; --ty: -12%; animation-delay: 0.08s; }
-.abertura .page-loader-tinta i:nth-child(3) { background: rgba(14, 143, 163, 0.30); --tx: 0%; --ty: 20%; animation-delay: 0.16s; }
+.abertura .page-loader-tinta i:nth-child(1) { background: rgba(255, 150, 200, 0.30); --tx: -20%; --ty: -12%; }
+.abertura .page-loader-tinta i:nth-child(2) { background: rgba(170, 120, 255, 0.30); --tx: 20%; --ty: -12%; animation-delay: 0.08s; }
+.abertura .page-loader-tinta i:nth-child(3) { background: rgba(255, 255, 255, 0.10); --tx: 0%; --ty: 20%; animation-delay: 0.16s; }
 /* saída: a tela se abre em círculo a partir do centro */
 .abertura .page-loader.page-loader-esconder {
   opacity: 1;

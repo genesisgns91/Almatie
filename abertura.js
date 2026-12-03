@@ -10,5 +10,8 @@
     if (!celular || semMovimento || sessionStorage.getItem('almatie-abertura')) return;
     sessionStorage.setItem('almatie-abertura', '1');
     document.documentElement.classList.add('abertura');
+    // barra de status do celular na cor da abertura (volta ao normal quando a loja aparece; ver loja.js)
+    var barra = document.querySelector('meta[name="theme-color"]');
+    if (barra) { barra.setAttribute('data-normal', barra.getAttribute('content')); barra.setAttribute('content', '#9E3B8C'); }
   } catch (e) { /* navegador sem sessionStorage (modo privado antigo): fica o carregamento normal */ }
 })();

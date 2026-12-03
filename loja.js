@@ -1645,7 +1645,12 @@ function esconderPageLoader() {
   const espera = abertura ? Math.max(0, 1900 - performance.now()) : 0;
   setTimeout(() => {
     loader.classList.add('page-loader-esconder');
-    setTimeout(() => { loader.remove(); document.documentElement.classList.remove('abertura'); }, abertura ? 800 : 500);
+    setTimeout(() => {
+      loader.remove();
+      document.documentElement.classList.remove('abertura');
+      const barra = document.querySelector('meta[name="theme-color"][data-normal]');
+      if (barra) { barra.setAttribute('content', barra.getAttribute('data-normal')); barra.removeAttribute('data-normal'); }
+    }, abertura ? 800 : 500);
   }, espera);
 }
 

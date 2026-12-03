@@ -20,8 +20,10 @@ Os botões da faixa podem ser trocados no painel (Personalização → Faixa). O
 | `abertura.js` | Escolhe a animação de entrada: abertura completa na primeira vez que o app abre no celular; carregamento normal ao recarregar. |
 | `sw.js` | Service worker: deixa o site instalável e funcionando offline. Ao mudar arquivos importantes, aumente o número em `CACHE_NAME`. |
 | `manifest.json` | Nome, cores e ícones do app instalado. |
-| `splash-logo.png` | Logo usada na abertura e no carregamento. |
-| `icon-*.png`, `apple-touch-icon.png` | Ícones do app (tela inicial do celular). |
+| `splash-logo.png` | Logo colorida do carregamento (ao recarregar a página). |
+| `splash-logo-branco.png` | Logo branca da abertura do app no celular. |
+| `icon-*.png` | Ícones do app: fundo #9E3B8C com o "A" branco. A mesma cor está em `background_color` no `manifest.json`: é ela que o Android usa na tela que aparece antes da animação. Se trocar a cor, troque nos dois. |
+| `apple-touch-icon.png` | Ícone do app no iPhone. |
 | `og-almatie.jpg` | Imagem que aparece quando o link da loja é compartilhado (WhatsApp, Instagram). |
 
 ## O que não fica neste repositório
