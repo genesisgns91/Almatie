@@ -4,7 +4,7 @@
 //   Cloudinary): assim dados de pedido, status de pagamento e links com senha nunca ficam em cache.
 // - rede primeiro: o visitante sempre vê a versão mais nova; o cache só entra quando está offline.
 
-const CACHE_NAME = 'almatie-art-v2';
+const CACHE_NAME = 'almatie-art-v3';
 const ARQUIVOS_ESSENCIAIS = [
   './',
   './index.html',
@@ -12,9 +12,11 @@ const ARQUIVOS_ESSENCIAIS = [
   './loja.js',
   './pix-checkout.js',
   './firebase-config.js',
+  './abertura.js',
+  './splash-logo.png',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {

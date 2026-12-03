@@ -156,19 +156,29 @@ p {
   width: min(62vw, 250px);
   height: min(62vw, 250px);
   border-radius: 50%;
-  border: 3px solid rgba(var(--primary-rgb), 0.15);
-  border-top-color: var(--primary);
-  border-right-color: var(--secondary-accent);
+  border: 3px solid rgba(126, 60, 159, 0.12);
+  border-top-color: #7E3C9F;
+  border-right-color: #C69AE6;
   animation: pageLoaderGirar 1s linear infinite;
+}
+
+.page-loader-logo-wrap {
+  position: relative;
+  display: block;
+  width: min(40vw, 165px);
+  line-height: 0;
 }
 
 .page-loader-logo {
   position: relative;
-  width: min(40vw, 165px);
+  display: block;
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 30px rgba(27, 18, 48, 0.18));
+  filter: drop-shadow(0 10px 22px rgba(126, 60, 159, 0.16));
   animation: pageLoaderPulsar 1.8s ease-in-out infinite;
 }
+
+.page-loader-tinta { display: none; }
 
 .page-loader-texto {
   margin-top: 26px;
@@ -203,6 +213,97 @@ p {
 @keyframes pageLoaderPontos {
   0%, 80%, 100% { opacity: 0; }
   40% { opacity: 1; }
+}
+
+/* ===== Abertura do app no celular (só na primeira abertura da sessão; ver abertura.js) =====
+   0,0s gotas de tinta (rosa, roxo, ciano) se espalham · 0,35s a logo entra em foco · 1,05s um brilho
+   passa pela logo · a tela se abre em círculo revelando a loja (se os dados ainda não chegaram, aparece o anel). */
+.abertura .page-loader {
+  background-image: none;
+  background-color: var(--bg);
+}
+.abertura .page-loader-texto { opacity: 0; animation: aberturaAparecer 0.4s ease 2.2s forwards; }
+.abertura .page-loader-anel { width: min(78vw, 300px); height: min(78vw, 300px); opacity: 0; animation: pageLoaderGirar 1s linear infinite, aberturaAparecer 0.4s ease 1.9s forwards; }
+.abertura .page-loader-logo-wrap {
+  width: min(52vw, 210px);
+  opacity: 0;
+  animation: aberturaLogo 0.9s cubic-bezier(.2, .9, .25, 1.15) 0.35s forwards;
+}
+.abertura .page-loader-logo { animation: none; filter: drop-shadow(0 8px 18px rgba(126, 60, 159, 0.22)); }
+/* clarão suave atrás da logo: mantém o lilás legível sobre a tinta */
+.abertura .page-loader-logo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(251, 248, 244, 0.95), rgba(251, 248, 244, 0.6) 55%, rgba(251, 248, 244, 0));
+}
+/* brilho que atravessa só o desenho da logo */
+.abertura .page-loader-logo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-mask: url(splash-logo.png) center / 100% 100% no-repeat;
+          mask: url(splash-logo.png) center / 100% 100% no-repeat;
+  animation: aberturaBrilho 0.9s ease-in-out 1.05s forwards;
+}
+.abertura .page-loader-tinta {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.abertura .page-loader-tinta i {
+  position: absolute;
+  width: min(56vw, 240px);
+  height: min(56vw, 240px);
+  margin: calc(min(56vw, 240px) / -2) 0 0 calc(min(56vw, 240px) / -2);
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0;
+  transform: translate(0, 0) scale(0.2);
+  animation: aberturaTinta 1.6s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.abertura .page-loader-tinta i:nth-child(1) { background: rgba(190, 58, 120, 0.42); --tx: -20%; --ty: -12%; }
+.abertura .page-loader-tinta i:nth-child(2) { background: rgba(126, 60, 159, 0.40); --tx: 20%; --ty: -12%; animation-delay: 0.08s; }
+.abertura .page-loader-tinta i:nth-child(3) { background: rgba(14, 143, 163, 0.30); --tx: 0%; --ty: 20%; animation-delay: 0.16s; }
+/* saída: a tela se abre em círculo a partir do centro */
+.abertura .page-loader.page-loader-esconder {
+  opacity: 1;
+  transition: none;
+  animation: aberturaSaida 0.75s cubic-bezier(.7, 0, .25, 1) forwards;
+}
+.abertura .page-loader.page-loader-esconder .page-loader-conteudo {
+  animation: aberturaSaidaLogo 0.75s cubic-bezier(.7, 0, .25, 1) forwards;
+}
+
+@keyframes aberturaTinta {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+  35% { opacity: 1; }
+  100% { opacity: 0.55; transform: translate(var(--tx), var(--ty)) scale(1.35); }
+}
+@keyframes aberturaLogo {
+  0% { opacity: 0; transform: scale(0.72) translateY(14px); filter: blur(10px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+@keyframes aberturaBrilho {
+  to { background-position: -30% 0; }
+}
+@keyframes aberturaAparecer {
+  to { opacity: 1; }
+}
+@keyframes aberturaSaida {
+  from { clip-path: circle(150% at 50% 50%); }
+  to { clip-path: circle(0% at 50% 50%); }
+}
+@keyframes aberturaSaidaLogo {
+  to { transform: scale(0.8); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

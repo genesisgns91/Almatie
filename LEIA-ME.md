@@ -1,11 +1,35 @@
-# Rodapé, aviso do Pix e botão de Ajuda
+# Almatiê Art — loja de artes digitais
 
-Troque estes 4 arquivos no GitHub Pages: index.html, style.css, loja.js e pix-checkout.js.
-(Estes arquivos já incluem a paginação de 20 por página, da entrega anterior.)
+Site: https://genesisgns91.github.io/Almatie/ (GitHub Pages, sem build: os arquivos são publicados como estão).
 
-O que mudou:
-1. Rodapé pequeno e discreto: "Desenvolvido por Gênesis Allan Gonçalves. E-mail para contato: almatie.art@gmail.com" (o e-mail abre o app de e-mail).
-2. Tela do QR Code do Pix: abaixo do valor aparece "O Pix será feito em nome de Gênesis Allan Gonçalves."
-3. Botão "?" discreto no topo, ao lado da engrenagem. Ao clicar, mostra o e-mail de contato e o botão "Achar meu link pelo código do pedido", que abre a tela de recuperação (e-mail da compra + número do pedido).
+Faz parte do mesmo projeto que os mockups. A loja aponta para eles pelos botões da faixa rosa:
+- Mockup 3D: https://genesisgns91.github.io/Mockup/
+- Mockup 2D: https://genesisgns91.github.io/Mockup-2D/
 
-Testado em simulação (computador e celular), não em aparelho real.
+Os botões da faixa podem ser trocados no painel (Personalização → Faixa). Os que estão no código só valem enquanto não houver botões salvos no painel.
+
+## Arquivos
+
+| Arquivo | O que faz |
+|---|---|
+| `index.html` | Página da loja. Tem a política de segurança (CSP), que lista os únicos endereços externos permitidos. |
+| `style.css` | Visual da loja **e** do painel do admin (o painel vem do Worker, mas usa estas classes). |
+| `loja.js` | Vitrine, filtros, galeria, preços e ofertas. Também carrega o painel do admin a partir do Worker `almatie-site`. |
+| `pix-checkout.js` | Carrinho, Pix e cartão. Conversa com o Worker `almatie-pagamentos`. |
+| `firebase-config.js` | Conexão com o Firebase (projeto `almatie`). |
+| `abertura.js` | Escolhe a animação de entrada: abertura completa na primeira vez que o app abre no celular; carregamento normal ao recarregar. |
+| `sw.js` | Service worker: deixa o site instalável e funcionando offline. Ao mudar arquivos importantes, aumente o número em `CACHE_NAME`. |
+| `manifest.json` | Nome, cores e ícones do app instalado. |
+| `splash-logo.png` | Logo usada na abertura e no carregamento. |
+| `icon-*.png`, `apple-touch-icon.png` | Ícones do app (tela inicial do celular). |
+| `og-almatie.jpg` | Imagem que aparece quando o link da loja é compartilhado (WhatsApp, Instagram). |
+
+## O que não fica neste repositório
+
+- **Painel do admin (editor de anúncios):** é entregue pelo Worker `almatie-site` (conta almatie-stock) só depois do login do admin.
+- **Pagamentos:** Worker `almatie-pagamentos`, que refaz no servidor as contas de preço.
+- **Imagens das artes:** Cloudinary. **Anúncios e pedidos:** Firestore.
+
+## Regra importante
+
+O trecho entre `>>> INÍCIO OFERTAS` e `>>> FIM OFERTAS` em `loja.js` precisa ser igual ao do Worker de pagamentos (ele recalcula o preço cobrado). Não renomeie nem apague funções desse trecho, mesmo as que parecem sem uso.

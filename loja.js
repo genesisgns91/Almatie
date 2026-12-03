@@ -638,7 +638,8 @@ const CONFIG_PADRAO = {
     corFim: '#7E3C9F',
     corTexto: '#FFFFFF',
     botoes: [
-      { rotulo: 'mockup', url: 'https://genesisgns91.github.io/Mockup/', icone: { tipo: 'preset', valor: 'caneca' } },
+      { rotulo: '3D', url: 'https://genesisgns91.github.io/Mockup/', icone: { tipo: 'preset', valor: 'caneca' } },
+      { rotulo: '2D', url: 'https://genesisgns91.github.io/Mockup-2D/', icone: { tipo: 'preset', valor: 'camiseta' } },
       { rotulo: '', url: 'https://www.instagram.com/', icone: { tipo: 'preset', valor: 'instagram' } }
     ]
   }
@@ -1639,8 +1640,13 @@ function esconderPageLoader() {
   pageLoaderEscondido = true;
   const loader = document.getElementById('pageLoader');
   if (!loader) return;
-  loader.classList.add('page-loader-esconder');
-  setTimeout(() => loader.remove(), 500);
+  // abertura do app no celular: deixa a animação da marca terminar (≈1,9 s desde a abertura) antes de revelar a loja
+  const abertura = document.documentElement.classList.contains('abertura');
+  const espera = abertura ? Math.max(0, 1900 - performance.now()) : 0;
+  setTimeout(() => {
+    loader.classList.add('page-loader-esconder');
+    setTimeout(() => { loader.remove(); document.documentElement.classList.remove('abertura'); }, abertura ? 800 : 500);
+  }, espera);
 }
 
 async function carregarDadosIniciais() {
