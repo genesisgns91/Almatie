@@ -1640,9 +1640,9 @@ function esconderPageLoader() {
   pageLoaderEscondido = true;
   const loader = document.getElementById('pageLoader');
   if (!loader) return;
-  // abertura do app no celular: deixa a animação da marca terminar (≈1,9 s desde a abertura) antes de revelar a loja
+  // abertura do app no celular: deixa a animação da marca terminar (≈2,5 s desde a abertura) antes de revelar a loja
   const abertura = document.documentElement.classList.contains('abertura');
-  const espera = abertura ? Math.max(0, 1900 - performance.now()) : 0;
+  const espera = abertura ? Math.max(0, 2500 - performance.now()) : 0;
   setTimeout(() => {
     loader.classList.add('page-loader-esconder');
     setTimeout(() => {

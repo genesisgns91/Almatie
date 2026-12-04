@@ -178,8 +178,6 @@ p {
   animation: pageLoaderPulsar 1.8s ease-in-out infinite;
 }
 
-.page-loader-logo-branco { display: none; }
-.page-loader-tinta { display: none; }
 
 .page-loader-texto {
   margin-top: 26px;
@@ -217,77 +215,118 @@ p {
 }
 
 /* ===== Abertura do app no celular (só na primeira abertura da sessão; ver abertura.js) =====
-   0,0s gotas de tinta (rosa, roxo, ciano) se espalham · 0,35s a logo entra em foco · 1,05s um brilho
-   passa pela logo · a tela se abre em círculo revelando a loja (se os dados ainda não chegaram, aparece o anel). */
-.abertura .page-loader {
-  /* mesmo gradiente da faixa da loja; o centro (#9E3B8C) é a cor da tela de abertura do Android (manifest.json) */
-  background-image: linear-gradient(135deg, #BE3A78 0%, #9E3B8C 52%, #7E3C9F 100%);
-  background-size: auto;
-  background-color: #9E3B8C;
-}
-.abertura .page-loader-logo:not(.page-loader-logo-branco) { display: none; }
-.abertura .page-loader-logo-branco { display: block; }
-.abertura .page-loader-texto { color: rgba(255, 255, 255, 0.85); opacity: 0; animation: aberturaAparecer 0.4s ease 2.2s forwards; }
-.abertura .page-loader-anel { width: min(78vw, 300px); height: min(78vw, 300px); border-color: rgba(255, 255, 255, 0.18); border-top-color: #FFFFFF; border-right-color: rgba(255, 255, 255, 0.55); opacity: 0; animation: pageLoaderGirar 1s linear infinite, aberturaAparecer 0.4s ease 1.9s forwards; }
-.abertura .page-loader-logo-wrap {
-  width: min(52vw, 210px);
-  opacity: 0;
-  animation: aberturaLogo 0.9s cubic-bezier(.2, .9, .25, 1.15) 0.35s forwards;
-}
-.abertura .page-loader-logo { animation: none; filter: drop-shadow(0 8px 20px rgba(40, 10, 50, 0.28)); }
-/* brilho que atravessa só o desenho da logo */
-.abertura .page-loader-logo-wrap::after {
-  content: '';
+   Começa idêntica à tela do Android (fundo #9E3B8C e o "A" branco de 137px, 7px abaixo do centro, medido num print do celular).
+   0,25s o pincel do "A" pinta o fundo com o gradiente da marca · gotas de tinta saltam do pincel · o "A" brilha
+   1,0s o "A" sobe e o nome "Almatiê Art" é escrito embaixo · a tela se abre em círculo revelando a loja. */
+.ab-palco { display: none; }
+.abertura .page-loader { background-image: none; background-color: #9E3B8C; }
+.abertura .page-loader-conteudo { display: none; }
+.abertura .ab-palco {
+  --pincel-x: 59px;   /* ponta do pincel em relação ao centro do "A" */
+  --pincel-y: -55px;
+  display: block;
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  -webkit-mask: url(splash-logo.png) center / 100% 100% no-repeat;
-          mask: url(splash-logo.png) center / 100% 100% no-repeat;
-  animation: aberturaBrilho 0.9s ease-in-out 1.05s forwards;
+  overflow: hidden;
 }
-.abertura .page-loader-tinta {
-  display: block;
+/* o gradiente se espalha a partir da ponta do pincel */
+.ab-tinta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #BE3A78 0%, #9E3B8C 52%, #7E3C9F 100%);
+  clip-path: circle(0% at calc(50% + var(--pincel-x)) calc(50% + var(--pincel-y)));
+  animation: abTinta 1.1s cubic-bezier(.55, 0, .2, 1) 0.25s forwards;
+}
+.ab-a, .ab-nome {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0;
-  height: 0;
+  line-height: 0;
 }
-.abertura .page-loader-tinta i {
+.ab-a { width: 137px; transform: translate(-50%, calc(-50% + 7px)); animation: abA 2s cubic-bezier(.45, 0, .2, 1) forwards; }
+.ab-nome { width: 204px; transform: translate(-50%, 6px); opacity: 0; clip-path: inset(0 100% 0 0); animation: abNome 0.8s cubic-bezier(.3, .6, .2, 1) 1.15s forwards; }
+.ab-a img, .ab-nome img { display: block; width: 100%; height: auto; }
+.ab-a img { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); animation: abBrilho 1s ease 0.45s; }
+/* reflexo que atravessa só o desenho (A em 0,55s; nome em 1,9s) */
+.ab-a::after, .ab-nome::after {
+  content: '';
   position: absolute;
-  width: min(56vw, 240px);
-  height: min(56vw, 240px);
-  margin: calc(min(56vw, 240px) / -2) 0 0 calc(min(56vw, 240px) / -2);
-  border-radius: 50%;
-  filter: blur(26px);
-  opacity: 0;
-  transform: translate(0, 0) scale(0.2);
-  animation: aberturaTinta 1.6s cubic-bezier(.2, .8, .2, 1) forwards;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-mask: var(--forma) center / 100% 100% no-repeat;
+          mask: var(--forma) center / 100% 100% no-repeat;
 }
-.abertura .page-loader-tinta i:nth-child(1) { background: rgba(255, 150, 200, 0.30); --tx: -20%; --ty: -12%; }
-.abertura .page-loader-tinta i:nth-child(2) { background: rgba(170, 120, 255, 0.30); --tx: 20%; --ty: -12%; animation-delay: 0.08s; }
-.abertura .page-loader-tinta i:nth-child(3) { background: rgba(255, 255, 255, 0.10); --tx: 0%; --ty: 20%; animation-delay: 0.16s; }
+.ab-a::after { --forma: url(splash-a-branco.png); animation: aberturaBrilho 0.8s ease-in-out 0.55s forwards; }
+.ab-nome::after { --forma: url(splash-nome-branco.png); animation: aberturaBrilho 0.9s ease-in-out 1.9s forwards; }
+/* gotas de tinta saltando do pincel */
+.ab-gotas { position: absolute; left: calc(50% + var(--pincel-x)); top: calc(50% + var(--pincel-y)); width: 0; height: 0; }
+.ab-gotas i {
+  position: absolute;
+  width: var(--t, 10px);
+  height: var(--t, 10px);
+  margin: calc(var(--t, 10px) / -2) 0 0 calc(var(--t, 10px) / -2);
+  border-radius: 50%;
+  background: var(--c, #fff);
+  opacity: 0;
+  animation: abGota 1.1s cubic-bezier(.15, .7, .3, 1) var(--d, 0.3s) forwards;
+}
+.ab-gotas i:nth-child(1)  { --x: 70px;  --y: -60px; --t: 12px; --c: #FFD6EA; --d: .30s; }
+.ab-gotas i:nth-child(2)  { --x: 110px; --y: -10px; --t: 8px;  --c: #fff;    --d: .34s; }
+.ab-gotas i:nth-child(3)  { --x: 30px;  --y: -110px; --t: 9px; --c: #E3C8FF; --d: .32s; }
+.ab-gotas i:nth-child(4)  { --x: 95px;  --y: 55px;  --t: 6px;  --c: #FFD6EA; --d: .40s; }
+.ab-gotas i:nth-child(5)  { --x: -40px; --y: -95px; --t: 7px;  --c: #fff;    --d: .38s; }
+.ab-gotas i:nth-child(6)  { --x: 140px; --y: -80px; --t: 5px;  --c: #E3C8FF; --d: .44s; }
+.ab-gotas i:nth-child(7)  { --x: 60px;  --y: -150px; --t: 6px; --c: #fff;    --d: .46s; }
+.ab-gotas i:nth-child(8)  { --x: 150px; --y: 20px;  --t: 9px;  --c: #FFB8DA; --d: .36s; }
+.ab-gotas i:nth-child(9)  { --x: -90px; --y: -60px; --t: 5px;  --c: #FFD6EA; --d: .50s; }
+.ab-gotas i:nth-child(10) { --x: 20px;  --y: -70px; --t: 14px; --c: rgba(255, 255, 255, .85); --d: .28s; }
+/* anel de carregamento: só aparece se a loja ainda não carregou quando a animação termina */
+.ab-anel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250px;
+  height: 250px;
+  margin: -125px 0 0 -125px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #fff;
+  opacity: 0;
+  animation: pageLoaderGirar 1s linear infinite, aberturaAparecer 0.4s ease 2.6s forwards;
+}
 /* saída: a tela se abre em círculo a partir do centro */
 .abertura .page-loader.page-loader-esconder {
   opacity: 1;
   transition: none;
   animation: aberturaSaida 0.75s cubic-bezier(.7, 0, .25, 1) forwards;
 }
-.abertura .page-loader.page-loader-esconder .page-loader-conteudo {
-  animation: aberturaSaidaLogo 0.75s cubic-bezier(.7, 0, .25, 1) forwards;
-}
+.abertura .page-loader.page-loader-esconder .ab-palco { animation: aberturaSaidaLogo 0.75s cubic-bezier(.7, 0, .25, 1) forwards; }
 
-@keyframes aberturaTinta {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.2); }
-  35% { opacity: 1; }
-  100% { opacity: 0.55; transform: translate(var(--tx), var(--ty)) scale(1.35); }
+@keyframes abTinta {
+  to { clip-path: circle(160% at calc(50% + var(--pincel-x)) calc(50% + var(--pincel-y))); }
 }
-@keyframes aberturaLogo {
-  0% { opacity: 0; transform: scale(0.72) translateY(14px); filter: blur(10px); }
-  60% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+@keyframes abA {
+  0%, 14% { transform: translate(-50%, calc(-50% + 7px)) scale(1); }
+  30% { transform: translate(-50%, calc(-50% + 7px)) scale(1.08); }
+  46%, 52% { transform: translate(-50%, calc(-50% + 7px)) scale(1); }
+  82%, 100% { transform: translate(-50%, calc(-50% - 56px)) scale(0.84); }
+}
+@keyframes abBrilho {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  40% { filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.75)); }
+}
+@keyframes abNome {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translate(-50%, 14px); }
+  25% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 -5% 0 0); transform: translate(-50%, 6px); }
+}
+@keyframes abGota {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
 }
 @keyframes aberturaBrilho {
   to { background-position: -30% 0; }
