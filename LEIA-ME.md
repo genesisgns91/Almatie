@@ -22,7 +22,7 @@ Os botões da faixa podem ser trocados no painel (Personalização → Faixa). O
 | `manifest.json` | Nome, cores e ícones do app instalado. |
 | `splash-logo.png` | Logo colorida do carregamento (ao recarregar a página). |
 | `splash-a-branco.png`, `splash-nome-branco.png` | "A" e nome em branco usados na abertura do app no celular. O "A" começa com 137 px, 7 px abaixo do centro, igual ao da tela do Android (medido num print). |
-| `icon-*.png` | Ícones do app: fundo #9E3B8C com o "A" branco. Os `icon-maskable-*` ocupam o ícone inteiro na tela inicial (sem eles, o Android põe o ícone numa placa branca). A mesma cor está em `background_color` no `manifest.json`: é ela que o Android usa na tela antes da animação. Em alguns celulares (como Xiaomi), o sistema desenha uma linha fina em volta do ícone nessa tela; não dá para tirar sem perder o ícone cheio na tela inicial. |
+| `icon-192.png`, `icon-512.png` | Ícones do app: quadrado arredondado #9E3B8C com o "A" branco (56% da largura). A mesma cor está em `background_color` no `manifest.json`, que o Android usa na tela antes da animação. **Sem ícones "maskable" de propósito**: com eles, alguns celulares (como Xiaomi) desenham uma linha em volta do ícone nessa tela. O preço disso é que o Android mostra o ícone da tela inicial dentro de uma placa branca. Se mudar o tamanho do "A" no ícone, ajuste também `.ab-a` no `style.css`, para a animação continuar começando igual à tela do Android. |
 | `apple-touch-icon.png` | Ícone do app no iPhone. |
 | `og-almatie.jpg` | Imagem que aparece quando o link da loja é compartilhado (WhatsApp, Instagram). |
 
