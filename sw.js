@@ -4,7 +4,7 @@
 //   Cloudinary): assim dados de pedido, status de pagamento e links com senha nunca ficam em cache.
 // - rede primeiro: o visitante sempre vê a versão mais nova; o cache só entra quando está offline.
 
-const CACHE_NAME = 'almatie-art-v4';
+const CACHE_NAME = 'almatie-art-v5';
 const ARQUIVOS_ESSENCIAIS = [
   './',
   './index.html',

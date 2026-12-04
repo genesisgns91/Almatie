@@ -22,7 +22,7 @@ Os botões da faixa podem ser trocados no painel (Personalização → Faixa). O
 | `manifest.json` | Nome, cores e ícones do app instalado. |
 | `splash-logo.png` | Logo colorida do carregamento (ao recarregar a página). |
 | `splash-logo-branco.png` | Logo branca da abertura do app no celular. |
-| `icon-*.png` | Ícones do app: fundo #9E3B8C com o "A" branco. A mesma cor está em `background_color` no `manifest.json`: é ela que o Android usa na tela que aparece antes da animação. Se trocar a cor, troque nos dois. |
+| `icon-192.png`, `icon-512.png` | Ícones do app: círculo #9E3B8C com o "A" branco e fundo transparente. A mesma cor está em `background_color` no `manifest.json`, que o Android usa na tela antes da animação: assim o círculo some e fica só o "A". **Não adicione ícones "maskable"**: com eles, o sistema recorta o ícone num quadrado e, em alguns celulares (como Xiaomi), desenha uma linha em volta. |
 | `apple-touch-icon.png` | Ícone do app no iPhone. |
 | `og-almatie.jpg` | Imagem que aparece quando o link da loja é compartilhado (WhatsApp, Instagram). |
 
