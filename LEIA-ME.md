@@ -35,3 +35,21 @@ Os botões da faixa podem ser trocados no painel (Personalização → Faixa). O
 ## Regra importante
 
 O trecho entre `>>> INÍCIO OFERTAS` e `>>> FIM OFERTAS` em `loja.js` precisa ser igual ao do Worker de pagamentos (ele recalcula o preço cobrado). Não renomeie nem apague funções desse trecho, mesmo as que parecem sem uso.
+
+## Contador de visitas (aparelhos diferentes por dia)
+
+`loja.js` (função `contarVisita`) dá a cada aparelho um código aleatório guardado só no navegador e, uma vez por dia (horário de Brasília), anota esse código em `visitas/AAAA-MM-DD`. O painel (aba Pedidos e vendas) conta os códigos de cada dia. O aparelho em que o painel do admin já foi aberto não é contado.
+
+Para funcionar, as regras do Firestore precisam deste trecho, dentro de `match /databases/{database}/documents { ... }` (troque o e-mail pelo do admin):
+
+```
+match /visitas/{dia} {
+  allow read: if request.auth != null && request.auth.token.email == 'SEU-EMAIL-DE-ADMIN';
+  allow create: if dia.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+    && request.resource.data.keys().hasOnly(['a'])
+    && request.resource.data.a.size() == 1;
+  allow update: if request.resource.data.keys().hasOnly(['a'])
+    && request.resource.data.a.diff(resource.data.a).affectedKeys().size() == 1
+    && request.resource.data.a.diff(resource.data.a).removedKeys().size() == 0;
+}
+```

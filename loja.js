@@ -1713,6 +1713,7 @@ async function carregarPainelAdmin(user) {
     const modulo = await import(url);
     URL.revokeObjectURL(url);
     painelAdminCarregado = true;
+    try { localStorage.setItem('almatie_admin_aparelho', '1'); } catch (e) { /* ignora */ }   // este aparelho é da dona: não entra na contagem de visitas
     await modulo.iniciar(window.Almatie);
     renderizarVitrine();
   } catch (e) {
@@ -1746,6 +1747,29 @@ window.AlmatieLoja = {
   calcularPedido: calcularPedidoLoja,
   textoRegraPix, textoRegra, itemDoProduto, normalizarLeveTambem, regraDoMetodo, faixaDoCarrinho, centavosParaTexto
 };
+
+// =========================================================
+// CONTADOR DE VISITAS: aparelhos diferentes por dia (sem dados pessoais)
+// Cada aparelho ganha um código aleatório guardado só no navegador. Uma vez por dia (horário de Brasília) esse código
+// é anotado em visitas/AAAA-MM-DD → { a: { código: true } }. O painel do admin conta quantos códigos cada dia tem.
+// Ficam de fora: o aparelho em que o painel do admin já foi aberto e navegadores automatizados (robôs).
+// =========================================================
+function contarVisita() {
+  try {
+    if (navigator.webdriver || localStorage.getItem('almatie_admin_aparelho')) return;
+    const dia = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });   // AAAA-MM-DD
+    if (localStorage.getItem('almatie_visita_dia') === dia) return;                           // já contou hoje
+    let id = localStorage.getItem('almatie_aparelho');
+    if (!/^[a-z0-9]{12,32}$/.test(id || '')) {
+      id = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 24);
+      localStorage.setItem('almatie_aparelho', id);
+    }
+    setDoc(doc(db, 'visitas', dia), { a: { [id]: true } }, { merge: true })
+      .then(() => localStorage.setItem('almatie_visita_dia', dia))
+      .catch(() => { /* regras ainda não liberadas ou sem internet: tenta de novo na próxima visita */ });
+  } catch (e) { /* navegador sem localStorage: não conta */ }
+}
+setTimeout(() => { if (!auth.currentUser) contarVisita(); }, 4000);   // depois de a loja carregar, para não disputar a rede
 
 onAuthStateChanged(auth, (user) => {
   usuarioAtual = user;
