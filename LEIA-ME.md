@@ -40,11 +40,11 @@ O trecho entre `>>> INÍCIO OFERTAS` e `>>> FIM OFERTAS` em `loja.js` precisa se
 
 `loja.js` (função `contarVisita`) dá a cada aparelho um código aleatório guardado só no navegador e, uma vez por dia (horário de Brasília), anota esse código em `visitas/AAAA-MM-DD`. O painel (aba Pedidos e vendas) conta os códigos de cada dia. O aparelho em que o painel do admin já foi aberto não é contado.
 
-Para funcionar, as regras do Firestore precisam deste trecho, dentro de `match /databases/{database}/documents { ... }` (troque o e-mail pelo do admin):
+Para funcionar, as regras do Firestore (projeto `almatie`, que também guarda o sistema de agendamentos) precisam deste trecho, logo depois do bloco `match /taxonomias/{id}`. Ele usa o mesmo controle de admin da loja (`isMaster()`, documento `masters/<UID do admin>`). Atenção: a coleção `acessos` já existe e é do sistema de agendamentos; a contagem usa `visitas`.
 
 ```
 match /visitas/{dia} {
-  allow read: if request.auth != null && request.auth.token.email == 'SEU-EMAIL-DE-ADMIN';
+  allow read: if isMaster();
   allow create: if dia.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
     && request.resource.data.keys().hasOnly(['a'])
     && request.resource.data.a.size() == 1;
