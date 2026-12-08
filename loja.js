@@ -25,7 +25,52 @@ let galeriaImagens = [];
 let galeriaIndexAtual = 0;
 
 // GALERIA EXPANDIDA (LIGHTBOX)
+// ----- Busca na internet (SEO): título, descrição e endereço próprios de cada arte -----
+const URL_LOJA = 'https://genesisgns91.github.io/Almatie/';
+let tituloBase = document.title;
+const descricaoBase = document.querySelector('meta[name="description"]')?.content || '';
+let arteEmFoco = null;
+
+function definirMeta(seletor, attr, valor) {
+  const el = document.querySelector(seletor);
+  if (el) el.setAttribute(attr, valor);
+}
+
+function textoCurto(t, max = 155) {
+  const s = String(t || '').replace(/\s+/g, ' ').trim();
+  return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : s;
+}
+
+function urlCanonicaDaArte(prod) { return `${URL_LOJA}?arte=${encodeURIComponent(prod.id)}`; }
+
+function focarArteNaBusca(prod) {
+  arteEmFoco = prod;
+  const titulo = `${prod.titulo || 'Arte'} — ${tituloBase}`;
+  const desc = textoCurto(prod.resumo || htmlParaTexto(prod._desc ?? sanitizarDescricao(prod.descricao))) || descricaoBase;
+  const url = urlCanonicaDaArte(prod);
+  document.title = titulo;
+  definirMeta('meta[name="description"]', 'content', desc);
+  definirMeta('link[rel="canonical"]', 'href', url);
+  definirMeta('meta[property="og:url"]', 'content', url);
+  definirMeta('meta[property="og:title"]', 'content', titulo);
+  definirMeta('meta[property="og:description"]', 'content', desc);
+  try { if (new URLSearchParams(location.search).get('arte') !== prod.id) history.replaceState(null, '', `${location.pathname}?arte=${encodeURIComponent(prod.id)}`); } catch (e) { /* ignora */ }
+}
+
+function soltarArteDaBusca() {
+  if (!arteEmFoco) return;
+  arteEmFoco = null;
+  document.title = tituloBase;
+  definirMeta('meta[name="description"]', 'content', descricaoBase);
+  definirMeta('link[rel="canonical"]', 'href', URL_LOJA);
+  definirMeta('meta[property="og:url"]', 'content', URL_LOJA);
+  definirMeta('meta[property="og:title"]', 'content', tituloBase);
+  definirMeta('meta[property="og:description"]', 'content', descricaoBase);
+  try { if (location.search) history.replaceState(null, '', location.pathname); } catch (e) { /* ignora */ }
+}
+
 function abrirGaleria(prod) {
+  focarArteNaBusca(prod);
   galeriaImagens = prod.imagens || [];
   galeriaIndexAtual = 0;
 
@@ -152,6 +197,7 @@ function mudarSlideGaleria(dir) {
 
 let galeriaAbertaPor = null;
 function fecharGaleria() {
+  soltarArteDaBusca();
   document.getElementById('modalGaleria').classList.add('escondido');
   document.body.style.overflow = '';
   if (galeriaAbertaPor && galeriaAbertaPor.isConnected && galeriaAbertaPor !== document.body) { try { galeriaAbertaPor.focus({ preventScroll: true }); } catch (e) { /* ignora */ } }
@@ -955,7 +1001,8 @@ function aplicarConfiguracoesVisuais(salva, opcoes) {
   const sub = document.querySelector('.brand span');
   sub.textContent = c.slogan;
   sub.hidden = !c.slogan;
-  document.title = c.nomeLoja;
+  tituloBase = c.slogan ? `${c.nomeLoja} — ${c.slogan}` : c.nomeLoja;
+  if (!arteEmFoco) document.title = tituloBase;
   const tituloApp = document.querySelector('meta[name="apple-mobile-web-app-title"]');
   if (tituloApp) tituloApp.setAttribute('content', c.nomeLoja);
   aplicarTema(c.tema);
@@ -1532,7 +1579,7 @@ function criarCard(prod) {
   let slidesHTML = '';
   let dotsHTML = '';
   (prod.imagens || []).forEach((imgUrl, idx) => {
-    slidesHTML += `<div class="carrossel-slide ${idx === 0 ? 'ativo' : ''}"><img ${idx === 0 ? 'src' : 'data-src'}="${esc(miniatura(imgUrl))}" loading="lazy" decoding="async" alt=""></div>`;
+    slidesHTML += `<div class="carrossel-slide ${idx === 0 ? 'ativo' : ''}"><img ${idx === 0 ? 'src' : 'data-src'}="${esc(miniatura(imgUrl))}" loading="lazy" decoding="async" alt="${esc(`${prod.titulo || 'Arte'}${idx ? ` — imagem ${idx + 1}` : ''}`)}"></div>`;
     dotsHTML += `<div class="dot ${idx === 0 ? 'ativo' : ''}"></div>`;
   });
 
@@ -1541,7 +1588,7 @@ function criarCard(prod) {
   const resumo = resumoDoCard(prod);
   card.innerHTML = `
     <div class="card-header">
-      <h3 class="card-titulo">${esc(prod.titulo)}</h3>
+      <h3 class="card-titulo"><a class="card-titulo-link" href="?arte=${encodeURIComponent(prod.id)}">${esc(prod.titulo)}</a></h3>
     </div>
     <div class="carrossel-container">
       ${slidesHTML}
@@ -1574,6 +1621,7 @@ function criarCard(prod) {
   }
 
   card.querySelector('.carrossel-container').addEventListener('click', () => abrirGaleria(prod));
+  card.querySelector('.card-titulo-link').addEventListener('click', (e) => { e.preventDefault(); abrirGaleria(prod); });
   card.querySelector('.btn-comprar').addEventListener('click', () => comprarProduto(prod));
   card.querySelector('.btn-compartilhar').addEventListener('click', (e) => { e.stopPropagation(); compartilharArte(prod, e.currentTarget); });
 

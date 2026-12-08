@@ -2038,3 +2038,7 @@ body.sf-trava{overflow:hidden}
 @media print {
   .carrossel-container, .destaque-imagem, .galeria-carrossel-wrap, .galeria-mini { visibility: hidden !important; }
 }
+
+/* título do card é um link (para o Google achar cada arte); visual igual ao texto */
+.card-titulo-link { color: inherit; text-decoration: none; }
+.card-titulo-link:hover { text-decoration: underline; text-underline-offset: 3px; }
